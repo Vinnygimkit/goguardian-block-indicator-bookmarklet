@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GoGuardian Block Indicator – Bookmarklet</title>
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --text: #e2e8f0; --muted: #94a3b8; --accent: #22c55e; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg); color: var(--text);
+      margin: 0; padding: 2rem 1rem; line-height: 1.5;
+      max-width: 720px; margin-inline: auto;
+    }
+    h1 { font-size: 1.6rem; margin: 0 0 .5rem; }
+    .sub { color: var(--muted); margin-bottom: 1.5rem; }
+    .card {
+      background: var(--card); border-radius: 12px; padding: 1.25rem 1.5rem;
+      margin-bottom: 1.25rem; border: 1px solid #334155;
+    }
+    a.bookmarklet {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: white; font-weight: 600; text-decoration: none;
+      padding: .85rem 1.4rem; border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(22,163,74,.35);
+      font-size: 1.05rem; cursor: grab; user-select: none;
+    }
+    a.bookmarklet:active { cursor: grabbing; transform: scale(.98); }
+    .steps { counter-reset: step; padding-left: 0; }
+    .steps li {
+      list-style: none; position: relative; padding-left: 2.2rem; margin-bottom: .75rem;
+    }
+    .steps li::before {
+      counter-increment: step; content: counter(step);
+      position: absolute; left: 0; top: 0;
+      width: 1.5rem; height: 1.5rem; border-radius: 50%;
+      background: #334155; color: var(--accent); font-weight: 700;
+      font-size: .85rem; display: flex; align-items: center; justify-content: center;
+    }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .85em; }
+    footer { margin-top: 2rem; color: var(--muted); font-size: .85rem; }
+  </style>
+</head>
+<body>
+  <h1>GoGuardian Block Indicator</h1>
+  <p class="sub">Shows which links are blocked by GoGuardian policy (hover tooltips + icons on Google results).</p>
+
+  <div class="card">
+    <p style="margin-top:0"><strong>Drag this to your bookmarks bar:</strong></p>
+    <p>
+      <a class="bookmarklet" href="javascript:(function(){&quot;use strict&quot;;if(window.__ggBlockIndicator){alert(&quot;GoGuardian Block Indicator already running&quot;);return;}window.__ggBlockIndicator=true;const CONFIG={POLICY:&quot;https://policy.goguardian/violates/url?u=&quot;,CACHE_TTL:6e4,HOVER_DELAY:200,GOOGLE_SELECTORS:[&quot;#search .g a[href]&quot;,&quot;#rso .g a[href]&quot;,&quot;#search a[href^='http']&quot;,&quot;#rso a[href^='http']&quot;,&quot;.g a[href]&quot;,&quot;div[data-hveid] a[href^='http']&quot;],RETRIES:3,RETRY_DELAY:500,OBSERVER_DEBOUNCE:300};const ICON=&quot;data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiB2aWV3Qm94PSIwLDAsODIuOSw4MS4yMDQwNiI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTE5OC41LC0xMzkpIiBmaWxsLXJ1bGU9Im5vbnplcm8iIHN0cm9rZT0ibm9uZSI+PHBhdGggZD0iTTI2OS4zOTk5LDE4OS4zMDQwNmMtNy44LDE0IC0yMy43LDI2LjEgLTMxLjUsMzAuOWMtOS45LC03LjYgLTE4LjQsLTE2LjkgLTI1LC0yNy41bDEuMiwtMjMuNGM3LjQsMTIuNyAxNS45LDI0LjYgMjUuNiwzNS42YzUuNSwtMi42IDE4LjMsLTkuMyAyOS43LC0xNS42eiIgZmlsbD0iI2YwMDAwMCIvPjxwYXRoIGQ9Ik0yMDkuMiwxOTAuMDI0Yy04LjEsLTEzLjkgLTEwLjYsLTMzLjcgLTEwLjcsLTQyLjc5OTk1YzExLjIsLTQuNyAyMy4xLC03LjMgMzUuMiwtNy43bDE5LjYsMTIuODk5OTVjLTE0LjIsLTAuMSAtMjguNSwxLjIgLTQyLjQsNGMtMC41LDYuMiAtMS4zLDIwLjYgLTEuNywzMy42eiIgZmlsbD0iIzVjMDAwMCIvPjxwYXRoIGQ9Ik0yMzguNywxMzkuMDI0MWMxNiwtMC41IDM0LjU5OTksNi45IDQyLjcsMTEuMWMtMS41LDEyLjEgLTUuMTAwMSwyMy44IC0xMC44MDAxLDM0LjZsLTIwLjY5OTksMTFjNy4xLC0xMi41IDEyLjksLTI1LjcgMTcuNCwtMzkuM2MtNS4xLC0zLjMgLTE3LjQsLTEwLjkgLTI4LjYsLTE3LjR6IiBmaWxsPSIjNWMwMDAwIi8+PC9nPjwvc3ZnPg==&quot;;const CHECK_SVG='&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;#16a34a&quot; stroke-width=&quot;2&quot;&gt;&lt;path d=&quot;M20 6L9 17l-5-5&quot;/&gt;&lt;/svg&gt;';const CSS=` #gg-block-in dicator{position:fixed;z-in dex:2147483647;display:none;align-items:center;gap:6px;padding:6px 12px;border-radius:6px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:12px;font-weight:500;pointer-events:none;box-shadow:0 2px 12px rgba(0,0,0,.15);white-space:nowrap}#gg-block-in dicator.gg-blocked{background:#fef2f2;border:1px solid #fca5a5;color:#dc2626}#gg-block-in dicator.gg-unblocked{background:#f0fdf4;border:1px solid #86efac;color:#16a34a}#gg-block-in dicator.gg-checking{background:#fefce8;border:1px solid #fde047;color:#ca8a04}#gg-block-in dicator .gg-in d-icon{width:16px;height:16px;flex-shrink:0}#gg-block-in dicator .gg-in d-text{font-weight:600}#gg-block-in dicator .gg-in d-domain{font-size:10px;opacity:.7;max-width:180px;overflow:hidden;text-overflow:ellipsis}.gg-in line-block-icon{display:in line-flex;align-items:center;margin-left:4px;vertical-align:middle;width:14px;height:14px;cursor:help;position:relative}.gg-in line-block-icon img{width:14px;height:14px}.gg-google-result .gg-in line-block-icon{margin-left:6px}.gg-in line-block-icon::after{content:attr(data-tooltip);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#1f2937;color:#fff;padding:4px 8px;border-radius:4px;font-size:11px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;z-in dex:2147483647}.gg-in line-block-icon:hover::after{opacity:1}.gg-spinner{width:12px;height:12px;border:2px solid #fde047;border-top-color:transparent;border-radius:50%;animation:gg-spin .6s linear in finite}@keyframes gg-spin{to{transform:rotate(360deg)}}`;const style=document.createElement(&quot;style&quot;);style.textContent=CSS;document.documentElement.appendChild(style);let cache=new Map();let in dicator=null;let hoverTimeout=null;let observerDebounce=null;let processedLinks=new WeakSet();function getHostname(url){try{if(!url.startsWith(&quot;http://&quot;)&amp;&amp;!url.startsWith(&quot;https://&quot;))url=&quot;https://&quot;+url;return new URL(url).hostname.replace(/^www\./,&quot;&quot;);}catch{return&quot;&quot;}}function getCached(url){const c=cache.get(url);if(c&amp;&amp;Date.now()-c.t&lt;CONFIG.CACHE_TTL)return c;cache.delete(url);return null;}function setCached(url,blocked){cache.set(url,{blocked,t:Date.now()});if(cache.size&gt;200){const k=cache.keys().next().value;cache.delete(k);}}async function checkUrlBlocked(url,retries=CONFIG.RETRIES){const cached=getCached(url);if(cached)return cached.blocked;try{const res=await fetch(CONFIG.POLICY+encodeURIComponent(url),{method:&quot;GET&quot;,headers:{Accept:&quot;application/json&quot;}});if(res.ok){const data=await res.json();const blocked=!!(data.violates||data.redirectUrl||data.blocked);setCached(url,blocked);return blocked;}if(res.status===403){setCached(url,true);return true;}throw new Error(&quot;HTTP &quot;+res.status);}catch(e){if(retries&gt;0){await new Promise(r=&gt;setTimeout(r,CONFIG.RETRY_DELAY));return checkUrlBlocked(url,retries-1);}const h=getHostname(url);return [&quot;blocked.com-default.ws&quot;,&quot;blocked.goguardian.com&quot;].some(d=&gt;h.in cludes(d));}}function createIndicator(){if(in dicator)return;in dicator=document.createElement(&quot;div&quot;);in dicator.id=&quot;gg-block-in dicator&quot;;document.body.appendChild(in dicator);}function hideIndicator(){if(in dicator)in dicator.style.display=&quot;none&quot;;}function setupHover(){document.addEventListener(&quot;mouseover&quot;,e=&gt;{const link=e.target.closest(&quot;a[href]&quot;);if(!link)return;const href=link.href;if(!href||href.startsWith(&quot;javascript:&quot;)||href===&quot;#&quot;)return;clearTimeout(hoverTimeout);hoverTimeout=setTimeout(()=&gt;showHover(link,e.clientX,e.clientY),CONFIG.HOVER_DELAY);},{passive:true});document.addEventListener(&quot;mousemove&quot;,e=&gt;{if(in dicator&amp;&amp;in dicator.style.display===&quot;flex&quot;){in dicator.style.left=e.clientX+15+&quot;px&quot;;in dicator.style.top=e.clientY+20+&quot;px&quot;;}},{passive:true});document.addEventListener(&quot;mouseout&quot;,e=&gt;{if(e.target.closest(&quot;a[href]&quot;)){clearTimeout(hoverTimeout);hideIndicator();}},{passive:true});}async function showHover(link,x,y){const href=link.href;const hostname=getHostname(href);if(!hostname)return;in dicator.className=&quot;gg-checking&quot;;in dicator.in nerHTML=`&lt;span class=&quot;gg-spinner&quot;&gt;&lt;/span&gt;&lt;span class=&quot;gg-in d-text&quot;&gt;Checking...&lt;/span&gt;&lt;span class=&quot;gg-in d-domain&quot;&gt;${hostname}&lt;/span&gt;`;in dicator.style.left=x+15+&quot;px&quot;;in dicator.style.top=y+20+&quot;px&quot;;in dicator.style.display=&quot;flex&quot;;try{const blocked=await checkUrlBlocked(href);in dicator.className=blocked?&quot;gg-blocked&quot;:&quot;gg-unblocked&quot;;in dicator.in nerHTML=`&lt;span class=&quot;gg-in d-icon&quot;&gt;${blocked?`&lt;img src=&quot;${ICON}&quot; width=&quot;16&quot; height=&quot;16&quot; alt=&quot;blocked&quot;&gt;`:CHECK_SVG}&lt;/span&gt;&lt;span class=&quot;gg-in d-text&quot;&gt;${blocked?&quot;Blocked&quot;:&quot;Unblocked&quot;}&lt;/span&gt;&lt;span class=&quot;gg-in d-domain&quot;&gt;${hostname}&lt;/span&gt;`;}catch{hideIndicator();}}function isGoogle(){const h=location.hostname;return h===&quot;www.google.com&quot;||h===&quot;google.com&quot;||h.endsWith(&quot;.google.com&quot;);}function processGoogle(){CONFIG.GOOGLE_SELECTORS.for Each(sel=&gt;{try{document.querySelectorAll(sel).for Each(link=&gt;{if(processedLinks.has(link))return;processedLinks.add(link);processLink(link,true);});}catch{}});}async function processLink(link,isG=false){if(processedLinks.has(link))return;processedLinks.add(link);const href=link.href;if(!href||href.startsWith(&quot;javascript:&quot;)||href===&quot;#&quot;)return;const hostname=getHostname(href);if(!hostname)return;if(hostname===&quot;google.com&quot;||hostname===&quot;www.google.com&quot;||hostname.endsWith(&quot;.google.com&quot;))return;try{const blocked=await checkUrlBlocked(href);if(blocked)addBlockIcon(link,hostname,isG);}catch{}}function addBlockIcon(link,hostname,isG){if(link.querySelector(&quot;.gg-in line-block-icon&quot;))return;const icon=document.createElement(&quot;span&quot;);icon.className=&quot;gg-in line-block-icon&quot;+(isG?&quot; gg-google-result&quot;:&quot;&quot;);icon.setAttribute(&quot;data-tooltip&quot;,&quot;Blocked by GoGuardian:&quot;+hostname);icon.in nerHTML=`&lt;img src=&quot;${ICON}&quot; width=&quot;14&quot; height=&quot;14&quot; alt=&quot;Blocked&quot;&gt;`;if(isG){const h3=link.closest(&quot;.g&quot;)?.querySelector(&quot;h3&quot;);if(h3){h3.style.display=&quot;in line-flex&quot;;h3.style.alignItems=&quot;center&quot;;h3.style.gap=&quot;4px&quot;;h3.appendChild(icon);}else link.appendChild(icon);}else link.appendChild(icon);}function processExisting(){const links=document.querySelectorAll(&quot;a[href]&quot;);const batch=20;let i=0;function next(){Array.from(links).slice(i,i+batch).for Each(l=&gt;processLink(l,isGoogle()));i+=batch;if(i&lt;links.length)requestAnimationFrame(next);}next();}function setupObserver(){const obs=new MutationObserver(muts=&gt;{clearTimeout(observerDebounce);observerDebounce=setTimeout(()=&gt;{let has=false;for(const m of muts){for(const n of m.addedNodes){if(n.nodeType===1){if(n.tagName===&quot;A&quot;&amp;&amp;n.href){has=true;processLink(n,isGoogle());}else if(n.querySelectorAll){const ls=n.querySelectorAll(&quot;a[href]&quot;);if(ls.length){has=true;ls.for Each(l=&gt;processLink(l,isGoogle()));}}}}}if(isGoogle()&amp;&amp;has)processGoogle();},CONFIG.OBSERVER_DEBOUNCE);});obs.observe(document.body,{childList:true,subtree:true});}//SPA/URL change handling let lastUrl=location.href;const urlObs=new MutationObserver(()=&gt;{if(location.href!==lastUrl){lastUrl=location.href;setTimeout(()=&gt;{processedLinks=new WeakSet();if(isGoogle())processGoogle();else processExisting();},1000);}});urlObs.observe(document.body,{childList:true,subtree:true});window.addEventListener(&quot;popstate&quot;,()=&gt;{setTimeout(()=&gt;{processedLinks=new WeakSet();if(isGoogle())processGoogle();},1000);});//Periodic recheck setInterval(()=&gt;{if(isGoogle())processGoogle();let n=0;document.querySelectorAll(&quot;a[href]&quot;).for Each(link=&gt;{if(!processedLinks.has(link)&amp;&amp;n&lt;10){processLink(link,isGoogle());n++;}});},5000);//Boot createIndicator();setupHover();setupObserver();setTimeout(()=&gt;{processExisting();if(isGoogle())processGoogle();},400);console.log(&quot;%cGoGuardian Block Indicator(bookmarklet)active&quot;,&quot;color:#16a34a;font-weight:bold&quot;);})();">🛡️ GG Block Indicator</a>
+    </p>
+    <p style="font-size:.9rem;color:var(--muted);margin-bottom:0">
+      Or right-click → Copy link address, then create a new bookmark and paste it as the URL.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0;font-size:1.15rem">How to use</h2>
+    <ol class="steps">
+      <li>Make sure the bookmarks bar is visible (Ctrl+Shift+B / Cmd+Shift+B).</li>
+      <li>Drag the green button above onto the bar.</li>
+      <li>Open any page (especially Google Search) and click the bookmarklet.</li>
+      <li>Hover links → tooltip shows Blocked / Unblocked. Blocked Google results get a red icon.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0;font-size:1.15rem">Notes</h2>
+    <ul style="padding-left:1.2rem;margin:0">
+      <li>Runs entirely in the current tab (no extension install needed).</li>
+      <li>Talks to <code>policy.goguardian</code>. If that endpoint is blocked or CORS fails, indicators may not appear.</li>
+      <li>Click again if the page navigates heavily (SPA). A small “already running” alert prevents double injection.</li>
+      <li>Based on the open-source extension; settings are hardcoded on (icons + hover + Google).</li>
+    </ul>
+  </div>
+
+  <footer>
+    Converted from goguardian-block-indicator · Use at your own risk on managed devices.
+  </footer>
+</body>
+</html>
